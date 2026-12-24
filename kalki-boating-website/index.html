@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalki Adventures Kundapura</title>
+<meta name="description" content="Boat rides through mangroves, delta and open water at Kodi, Kundapura. Dolphin spotting trips, open daily 6 am to 7 pm.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--ink:#f1f7f3;--bg:#04201f;--gold:#d9b979;--glass:#04201fc4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(3rem,9vw,6.5rem)}h2{font-size:clamp(2rem,5vw,3.2rem)}h3{font-size:1.5rem}
+a{color:inherit}.w{max-width:1100px;margin:auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:18px}
+.btn{display:inline-block;background:var(--gold);color:#1a1204;border:0;border-radius:40px;padding:12px 22px;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px;text-shadow:0 2px 16px #000a}
+.hero .btn{align-self:flex-start;text-shadow:none}
+section:not(.hero){margin-top:45vh}
+.p{background:var(--glass);backdrop-filter:blur(10px);border:1px solid #ffffff26;border-radius:28px;padding:clamp(20px,4vw,40px)}
+.half{max-width:560px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #ffffff26;padding:14px 0}.row h3,.row p{margin:0}.row .btn{padding:8px 16px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.g figure{margin:0}.g img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block}
+form{display:grid;gap:12px}label{display:grid;gap:4px}input,select{font:inherit;width:100%;padding:11px;border-radius:12px;border:1px solid #7fa39c;background:#062b29;color:var(--ink)}
+footer{margin-top:40px;padding:24px 0;background:var(--bg)}:focus-visible{outline:3px solid var(--gold)}
+#cap{position:fixed;display:none;margin:0;left:74%;transform:translateX(-50%);bottom:2vh;white-space:nowrap;font:1.2rem Marcellus,serif;color:var(--gold);z-index:-1}
+@media(orientation:landscape){#cap{display:block}.hero{justify-content:center}.hero h1,.hero p{max-width:48vw}h1{font-size:clamp(2.6rem,6vw,5.5rem)}.half{max-width:min(560px,50vw)}}
+</style><link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffc43d}
+h1,h2,h3{font-family:"Baloo Tamma 2",system-ui,sans-serif;font-weight:800}
+.btn{background:linear-gradient(100deg,#ffc43d,#ff7a1a);box-shadow:0 6px 18px #ff5a1f55;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.p{--ink:#0b2340;color:var(--ink);background:#fffaf0f2;border:0;border-top:8px solid;border-image:linear-gradient(90deg,#e8231a,#ff8a00,#ffd60a,#19a7d8) 1;box-shadow:0 30px 60px #0007}
+.p h2{color:#0b2340}
+.p input,.p select{background:#fff;color:#0b2340;border-color:#9bb8c4}
+#list .row{background:#fff;border:0;border-left:8px solid #19a7d8;border-radius:16px;margin-bottom:12px;padding:14px 16px;box-shadow:0 4px 14px #0b234022}
+#safety ul{list-style:none;padding:0;display:grid;gap:8px}#safety li{background:#e4f6fb;border-radius:12px;padding:10px 14px}
+#plan .row{border:0;justify-content:flex-start;margin-left:8px;padding:8px 0 8px 22px;border-left:3px solid #ff8a00;position:relative}
+#plan .row strong{min-width:84px}
+#plan .row::before{content:"";position:absolute;left:-9px;width:15px;height:15px;border-radius:50%;background:#ffd60a;border:3px solid #ff5a1f;box-sizing:border-box}
+.g{gap:24px}.g figure{background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 10px 24px #0b234033;transform:rotate(-1.5deg);transition:transform .2s;text-align:center}
+.g figure:nth-child(even){transform:rotate(1.5deg)}.g figure:hover{transform:none}.g img{border-radius:2px}
+#sea{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:5px;background:#19a7d8;z-index:6}
+#sea span{position:absolute;top:0;left:0;font-size:26px;line-height:1;transform:translateX(-50%) scaleX(-1)}
+@media(prefers-reduced-motion:reduce){.btn,.g figure{transition:none}}
+</style><style id="water">
+:root{--gold:#d9b979}
+.p{--ink:#f2fbf7;color:var(--ink);background:#0c3b32;border:0;border-image:none;border-radius:0 0 32px 32px;position:relative;backdrop-filter:none;box-shadow:0 30px 60px #0008}
+.p::before{content:"";position:absolute;left:0;right:0;top:-19px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%2720%27%3E%3Cpath%20d%3D%27M0%2010Q30-4%2060%2010T120%2010V20H0Z%27%20fill%3D%27%230c3b32%27/%3E%3C/svg%3E") repeat-x;animation:tide 6s linear infinite}
+@keyframes tide{to{background-position:120px 0}}
+.p h2{color:#d5f5e8}
+.p input,.p select{background:#072a23;color:#f2fbf7;border-color:#5f9d89}
+.btn{background:linear-gradient(100deg,#d5f5e8,#8fd6bd);color:#06291f;box-shadow:0 6px 18px #0005}
+#list .row,#safety li{background:#ffffff14;box-shadow:none}
+#list .row{border-left-color:#d9b979}
+#plan .row{border-left-color:#8fd6bd}#plan .row::before{background:#f2fbf7;border-color:#8fd6bd}
+.g figure{background:#ffffff1c;border-radius:16px}.g img{border-radius:10px}
+#sea{background:#8fd6bd}
+@media(prefers-reduced-motion:reduce){.p::before{animation:none}}
+</style><style>.g figure,.g figure:nth-child(even){transform:none}.g figure{border-radius:12px}h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400}.btn{border-radius:8px}</style><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style id="lux">
+:root{--gold:#d9b979}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1{font-size:clamp(3.2rem,7vw,6.4rem);line-height:1}
+.p{background:linear-gradient(160deg,#0f4638e6,#06241ff2);backdrop-filter:blur(14px);border:1px solid #d9b97955;border-radius:20px}
+.p::before{display:none}
+.p h2{color:#fbf6ea;text-align:center}
+.p h2::after{content:"";display:block;width:64px;height:2px;margin:10px auto 0;background:#d9b979}
+.btn{background:#d9b979;color:#1d1506;border-radius:40px;box-shadow:none;letter-spacing:.01em}
+#list .row{background:none;border:0;border-bottom:1px solid #d9b97940;border-radius:0;margin:0;padding:18px 0}
+#list h3{color:#f0dcae}#list .btn{background:none;color:#f0dcae;border:1px solid #d9b979}
+#safety li{background:none;border-bottom:1px solid #ffffff1f;border-radius:0;padding:10px 0}
+#plan .row{border-left:1px solid #d9b979}#plan .row::before{left:-6px;width:11px;height:11px;background:#d9b979;border:0}
+#guests,#contact{text-align:center}
+.g figure{background:none;box-shadow:none;padding:0}.g img{border-radius:14px}
+@media(min-width:800px){.g{grid-template-columns:repeat(3,1fr)}.g figure:first-child{grid-area:span 2/span 2}.g figure:first-child img{height:calc(100% - 30px);aspect-ratio:auto}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#06241fd9;border-block:1px solid #d9b97966;padding:18px 8px;gap:8px}
+.facts b{display:block;font:600 clamp(1.4rem,4vw,2.4rem) "Cormorant Garamond",Georgia,serif;color:#f0dcae}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><p id="cap" aria-hidden="true"></p>
+<div class="w"><nav><img alt="Kalki Adventures Kundapura" src="images/336b46ea69.webp" style="height:clamp(64px,10vw,96px);background:#fff;padding:8px 14px;border-radius:16px"><span><a href="#about" style="margin-right:14px">About</a><a href="#contact" style="margin-right:14px">Contact</a><button class="btn" id="kn" type="button">ಕನ್ನಡ</button> <a class="btn" href="#book">Book now</a></span></nav>
+<section class="hero"><span id="open" lang="kn">ನಮಸ್ಕಾರ! Welcome to Kundapura</span><h1>Meet the dolphins of Kodi</h1><p>Boat rides through mangroves, delta and open water. Approved by the Government of Karnataka. Scroll to set sail.</p><a class="btn" href="#trips">See the trips</a></section>
+<div class="facts"><div><b>3 years</b>on the water</div><div><b>6 am to 7 pm</b>open daily</div><div><b>Approved</b>by Govt. of Karnataka</div></div>
+<section id="about" class="p half"><h2>About Kalki Adventures</h2><p>We are a local boat ride team at Kodi delta point in Kundapura, where the backwaters meet the Arabian Sea.</p><p>Our rides take you through mangrove forests, around the delta, out to rock islands and in search of dolphins. Families, couples and groups of friends are all welcome.</p><p>Guests often mention our guides, including Mithun and Bharat, for their friendly company, for explaining the places along the way and for helping with photos.</p><p><strong>Highly rated by guests on Justdial.</strong></p></section>
+<section id="trips" class="p half"><h2>Our rides</h2><div id="list"></div><p>Trips usually last around 2.5 hours. Ask for today’s rates. Dolphins are wild, so sightings can’t be promised.</p></section>
+<section class="p"><h2>From our rides</h2><div class="g">
+<figure><img loading="lazy" src="images/3158831831.webp" alt="Our boat at the jetty"><figcaption>Our boat at the jetty</figcaption></figure>
+<figure><img loading="lazy" src="images/a86b0516c1.webp" alt="Cruising between the mangroves"><figcaption>Cruising between the mangroves</figcaption></figure>
+<figure><img loading="lazy" src="images/696b12ded6.webp" alt="The view from the front of the boat"><figcaption>The view from the front of the boat</figcaption></figure>
+
+<figure><img src="images/13156fd684.webp" alt="Boat bow heading into a mangrove tunnel"><figcaption>Under the mangrove canopy</figcaption></figure>
+<figure><img src="images/233487d2c7.webp" alt="Guests in life jackets on a covered Kalki boat"><figcaption>Covered boat and life jackets</figcaption></figure>
+<figure><img src="images/82719f75bc.webp" alt="Mangrove roots above green water"><figcaption>Roots up close</figcaption></figure></div></section>
+<section id="safety" class="p half"><h2>Safety on board</h2><p><strong>3 years of experience on these waters.</strong></p><ul><li>Life jacket for every guest</li><li>Keep your jacket on for the whole ride</li><li>Stay seated while the boat is moving</li><li>Children must be with an adult</li><li>Tell the crew if you can’t swim or have a health concern</li><li>Rides may change with weather and tide, so call ahead in the monsoon</li></ul></section>
+<section id="plan" class="p half"><h2>A day trip from Mangalore</h2><p>Take the coastal NH-66. It is about 95 km, or 2 hours, to Kundapura.</p><div class="row"><strong>6:00 am</strong><span>Start from Mangalore</span></div><div class="row"><strong>8:00 am</strong><span>Reach Udupi</span></div><div class="row"><strong>9:00 am</strong><span>Anegudde temple</span></div><div class="row"><strong>10:30 am</strong><span>Reach Kalki</span></div><div class="row"><strong>11:00 am</strong><span>Boating</span></div><div class="row"><strong>1:00 pm</strong><span>Lunch at Kundapura</span></div><div class="row"><strong>3:00 pm</strong><span>Kodi beach</span></div><div class="row"><strong>4:30 pm</strong><span>Maravanthe beach</span></div><div class="row"><strong>6:00 pm</strong><span>Sunset</span></div></section>
+<section id="guests" class="p"><h2>Happy guests</h2><img src="images/2d99beaa3d.webp" alt="Collage of Kalki guests on boats and at the delta" loading="lazy" style="width:100%;border-radius:18px;display:block"><p><a class="btn" href="https://maps.app.goo.gl/kiJCbu4onxLLbmqL7" target="_blank" rel="noopener">Read reviews on Google</a></p></section>
+<section id="book" class="p half"><h2>Book your ride</h2><form id="f"><label>Ride<select id="act"></select></label><label>Date<input type="date" id="date" required></label><label>People<input type="number" id="num" min="1" value="2" required></label><button class="btn">Send on WhatsApp</button></form><div id="pass" aria-live="polite">Your boarding pass<b id="pr"></b><span id="pi"></span></div></section>
+<section id="contact" class="p half"><h2>Find and contact us</h2><p>Kodi delta point, Kundapura, Karnataka 576201<br>Open daily, 6 am to 7 pm</p><p>Call <a href="tel:+918904363768">89043 63768</a> or <a href="tel:+918655758152">86557 58152</a></p><p><a href="https://wa.me/message/XLYMH52Q5EAZD1" target="_blank" rel="noopener">Chat on WhatsApp</a><br><a href="https://www.instagram.com/kalki_boating_kundapura" target="_blank" rel="noopener">@kalki_boating_kundapura on Instagram</a></p></section>
+<section id="map" class="p" aria-label="Map"><iframe id="gm" title="Satellite map of Kalki Adventures" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:440px;border:0;border-radius:18px;display:block;margin-bottom:14px"></iframe>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=13.6331211,74.6719614" target="_blank" rel="noopener">Get directions</a>
+<script>
+var MAPS_KEY=""; // paste your Google Maps Embed API key here
+gm.src=MAPS_KEY?"https://www.google.com/maps/embed/v1/place?key="+MAPS_KEY+"&q=13.6331211,74.6719614&zoom=17&maptype=satellite":"https://maps.google.com/maps?q=13.6331211,74.6719614&t=k&z=17&output=embed";
+</script></section></div>
+<div style="height:110px"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script>
+[["Mangrove forest","Glide under the green canopy"],["Delta round","Where the river meets the sea"],["Dolphin sightings","Look out for them in open water"],["Rock island","A ride out to the rocks"],["Sand bank","A stop at the birds view point"],["Full package","The complete Kalki trip"]].forEach(function(r){
+act.add(new Option(r[0]));var d=document.createElement("div");d.className="row";d.innerHTML="<div><h3>"+r[0]+"</h3><p>"+r[1]+'</p><p>Price: on request</p></div><a class="btn" href="#book">Book</a>';d.querySelector("a").onclick=function(){act.value=r[0]};list.appendChild(d)});
+var t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());date.min=t.toISOString().slice(0,10);
+f.onsubmit=function(e){e.preventDefault();window.open("https://wa.me/918655758152?text="+encodeURIComponent("Hi Kalki Adventures, I want to book "+act.value+" on "+date.value+" for "+num.value+" people."),"_blank","noopener")};
+var S=["images/106629ccd7.webp", "images/083b6f1153.webp", "images/c0216fc57f.webp", "images/94383891ef.webp", "images/0d08071ab6.webp", "images/c48aa9109e.webp", "images/f6598cae12.webp", "images/1c2b92c875.webp", "images/96b149aa3e.webp", "images/221d47acf8.webp", "images/2bc01fd94d.webp", "images/58e423b865.webp", "images/6b5c8b970e.webp", "images/0ceaaf76fe.webp", "images/2f9e6213ef.webp", "images/fc7b4be921.webp", "images/b6f402551b.webp", "images/4157f49232.webp", "images/fad6179bc1.webp", "images/c2c8302db4.webp", "images/c4b7bb3db3.webp", "images/31579e2c3a.webp", "images/28a7566e09.webp", "images/bf7370c254.webp", "images/e5fdaed693.webp", "images/f1369da4e2.webp", "images/3854a2c8dc.webp", "images/bb512da0dd.webp", "images/cfa42b1a7d.webp", "images/8296dcc5be.webp", "images/ee27fa2484.webp", "images/b783004774.webp", "images/72f16c8397.webp", "images/b8209cbd92.webp", "images/72b4a49f0d.webp", "images/f049e2a4cd.webp", "images/d7938a76a6.webp", "images/d8a08857c5.webp", "images/a1011215a5.webp", "images/04f5f0a9cc.webp", "images/49bdcadeaa.webp", "images/85ad125f9a.webp", "images/5904ca701e.webp", "images/c141b35070.webp", "images/26a762cd23.webp", "images/d3627ba227.webp", "images/2a39496ebc.webp", "images/ecf02d0be5.webp", "images/0c4d6ec5e4.webp", "images/a52c035b43.webp", "images/9631803ea9.webp", "images/2e7968d77c.webp", "images/da71a6968b.webp", "images/fc76793fe8.webp", "images/e7b3145bd7.webp", "images/27e9259570.webp", "images/f9d3993c62.webp", "images/e24fdd9705.webp", "images/7a53ff74aa.webp", "images/f694b3075e.webp", "images/89ca404d74.webp", "images/b26abceb40.webp", "images/c6b420df55.webp", "images/e2e0d6bf10.webp", "images/b0e68a0469.webp", "images/a28289e38f.webp", "images/eb6e6ec758.webp", "images/97aa33113c.webp", "images/f114c9c122.webp", "images/89fe219fe6.webp", "images/6e36f4b2bd.webp", "images/2b258d9043.webp", "images/803592923c.webp", "images/0421ce1cc1.webp", "images/fcb3f5a8a3.webp", "images/28839e6a78.webp", "images/05d6ada0cf.webp", "images/997c53e05d.webp", "images/b34d41e7de.webp", "images/aee00aa8fe.webp", "images/50e10ca187.webp", "images/7e7e1235d5.webp", "images/e9ec7c5867.webp", "images/113aacbcc7.webp", "images/c96315736a.webp", "images/12c435661e.webp", "images/3631ccea24.webp", "images/da3940f643.webp", "images/bb4cd9ec9f.webp", "images/e12dd637a8.webp", "images/761d822329.webp"],I=S.map(function(s){var i=new Image();i.src=s;i.onload=draw;return i}),x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(){var d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight,m=document.documentElement.scrollHeight-H,p=still||m<=0?0:Math.min(1,Math.max(0,scrollY/m)),i=I[Math.round(p*(I.length-1))];if(!i.complete||!i.width)return;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high';
+function put(s,cx){var w=i.width*s,h=i.height*s;x.drawImage(i,cx-w/2,(H-h)/2,w,h)}
+var cover=Math.max(W/720,H/1280);cap.textContent=p<.15?"Cast off with Kalki":p<.55?"Look down, a dolphin":"Here comes the pod";
+if(W>H){var h=H*.8,w=h*.5625,cx=W*.74,top=H*.08,R=w/2;
+x.fillStyle="#04201f";x.fillRect(0,0,W,H);
+x.strokeStyle="#d9b979";x.lineWidth=1;for(var k=0;k<9;k++){var rr=R+((k*90+p*900)%810);x.globalAlpha=.3*(1-(rr-R)/810);x.beginPath();x.arc(cx,H/2,rr,0,7);x.stroke()}x.globalAlpha=1;
+function arch(o){x.beginPath();x.arc(cx,top+R,R+o,Math.PI,0);x.lineTo(cx+R+o,top+h+o);x.lineTo(cx-R-o,top+h+o);x.closePath()}
+x.save();arch(0);x.clip();x.drawImage(i,cx-R,top,w,h);x.restore();arch(9);x.stroke();return}
+put(cover,W/2);
+var g=x.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,"transparent");g.addColorStop(1,"#04201fcc");x.fillStyle=g;x.fillRect(0,0,W,H)}
+var q;function ask(){cancelAnimationFrame(q);q=requestAnimationFrame(draw)}addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);
+</script><div style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;z-index:5"><a class="btn" href="tel:+918904363768" aria-label="Call" style="width:56px;height:56px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:28px;color:#fff;background:#1d6fb8"><i class="fa-solid fa-phone" aria-hidden="true"></i></a><a class="btn" href="https://wa.me/918904363768" target="_blank" rel="noopener" aria-label="WhatsApp" style="width:56px;height:56px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:28px;color:#fff;background:#1fa855"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></div>
+<script>
+(function(){var K={"h1": "ಕೋಡಿಯ ಡಾಲ್ಫಿನ್‌ಗಳನ್ನು ನೋಡಿ", ".hero p": "ಮ್ಯಾಂಗ್ರೋವ್ ಕಾಡು, ಅಳಿವೆ ಮತ್ತು ತೆರೆದ ನೀರಿನಲ್ಲಿ ದೋಣಿ ವಿಹಾರ. ಕರ್ನಾಟಕ ಸರ್ಕಾರದಿಂದ ಅನುಮೋದಿತ.", ".hero .btn": "ವಿಹಾರಗಳನ್ನು ನೋಡಿ", "#about h2": "ನಮ್ಮ ಬಗ್ಗೆ", "#trips h2": "ನಮ್ಮ ವಿಹಾರಗಳು", "#safety h2": "ಸುರಕ್ಷತೆ", "#safety p": "ಈ ನೀರಿನಲ್ಲಿ 3 ವರ್ಷಗಳ ಅನುಭವ.", "#safety ul": ["ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಲೈಫ್ ಜಾಕೆಟ್", "ವಿಹಾರದುದ್ದಕ್ಕೂ ಜಾಕೆಟ್ ಧರಿಸಿರಿ", "ದೋಣಿ ಚಲಿಸುವಾಗ ಕುಳಿತಿರಿ", "ಮಕ್ಕಳು ಹಿರಿಯರೊಂದಿಗೆ ಇರಬೇಕು", "ಈಜು ಬರದಿದ್ದರೆ ಅಥವಾ ಆರೋಗ್ಯ ಸಮಸ್ಯೆ ಇದ್ದರೆ ಸಿಬ್ಬಂದಿಗೆ ತಿಳಿಸಿ", "ಹವಾಮಾನ ಮತ್ತು ಉಬ್ಬರವಿಳಿತದಿಂದ ವಿಹಾರ ಬದಲಾಗಬಹುದು; ಮಳೆಗಾಲದಲ್ಲಿ ಮೊದಲೇ ಕರೆ ಮಾಡಿ"], "#plan h2": "ಮಂಗಳೂರಿನಿಂದ ಒಂದು ದಿನದ ಪ್ರವಾಸ", "#guests h2": "ಸಂತೋಷದ ಅತಿಥಿಗಳು", "#book h2": "ವಿಹಾರ ಕಾಯ್ದಿರಿಸಿ", "#contact h2": "ಸಂಪರ್ಕಿಸಿ"},E={},on=false;
+kn.onclick=function(){on=!on;kn.textContent=on?"English":"ಕನ್ನಡ";Object.keys(K).forEach(function(s){var el=document.querySelector(s);if(!el)return;if(!(s in E))E[s]=el.innerHTML;el.innerHTML=!on?E[s]:Array.isArray(K[s])?K[s].map(function(t){return "<li>"+t+"</li>"}).join(""):K[s]});dispatchEvent(new Event("resize"))}})();
+</script><style>#pass{border:1px dashed #d9b979;border-radius:14px;padding:14px 18px;margin-top:14px}#pass b{display:block;font:600 1.7rem "Cormorant Garamond",serif;color:#f0dcae}#open{display:inline-block;align-self:flex-start;border:1px solid #d9b979;border-radius:40px;padding:4px 14px;margin:0 0 12px;background:#04201fcc;text-shadow:none}</style>
+<script>(function(){
+function show(){var d=date.value?new Date(date.value+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}):"Pick a date";pr.textContent=act.value;pi.textContent=d+" · "+(num.value||"?")+(num.value=="1"?" guest":" guests")+" · Kodi delta point"}
+f.addEventListener("input",show);document.addEventListener("click",function(){setTimeout(show)});show();
+})();</script></body></html>
